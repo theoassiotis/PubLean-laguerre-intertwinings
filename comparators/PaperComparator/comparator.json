@@ -1,0 +1,18 @@
+{
+  "challenge_module": "PaperComparator.Challenge",
+  "solution_module": "PaperComparator.Solution",
+  "theorem_names": [
+    "PaperComparator.canonical_laguerre_kernel_intertwining",
+    "PaperComparator.canonical_jacobi_kernel_intertwining",
+    "PaperComparator.jacobi_ensemble_intertwining",
+    "PaperComparator.eq3_normalized_density_on_closedChamber",
+    "PaperComparator.eq3_normalizing_constant_on_closedChamber",
+    "PaperComparator.jacobiEnsembleMeasure_stationary",
+    "PaperComparator.jacobiEnsembleMeasure_unique_stationary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

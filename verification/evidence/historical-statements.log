@@ -1,0 +1,914 @@
+LaguerrePilot.affineBetaMeasure : ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ
+'LaguerrePilot.affineBetaMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerrePilot.affineBetaMeasure_isProbabilityMeasure : ∀ (β θ x1 x2 : ℝ),
+  1 ≤ β → θ = β / 2 → MeasureTheory.IsProbabilityMeasure (LaguerrePilot.affineBetaMeasure θ x1 x2)
+'LaguerrePilot.affineBetaMeasure_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerrePilot.affineBetaMeasure_eq_dixonAnderson21 : ∀ (β θ x1 x2 : ℝ),
+  1 ≤ β →
+    θ = β / 2 →
+      0 ≤ x1 →
+        x1 < x2 →
+          LaguerrePilot.affineBetaMeasure θ x1 x2 =
+            (MeasureTheory.volume.restrict (Set.Ioo x1 x2)).withDensity fun y =>
+              ENNReal.ofReal (LaguerrePilot.dixonAnderson21DensityExpr θ x1 x2 y)
+'LaguerrePilot.affineBetaMeasure_eq_dixonAnderson21' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerrePilot.linkExpr_affine : ∀ (β θ c0 c1 x1 x2 : ℝ),
+  1 ≤ β → θ = β / 2 → LaguerrePilot.linkExpr θ (LaguerrePilot.affine c0 c1) x1 x2 = c0 + c1 * ((x1 + x2) / 2)
+'LaguerrePilot.linkExpr_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerrePilot.laguerre_intertwining_affine : ∀ (β θ d c0 c1 x1 x2 : ℝ),
+  1 ≤ β →
+    θ = β / 2 →
+      2 ≤ d →
+        0 ≤ x1 →
+          x1 < x2 →
+            LaguerrePilot.laguerre2Expr (d - 2) θ (LaguerrePilot.linkExpr θ (LaguerrePilot.affine c0 c1)) x1 x2 =
+                LaguerrePilot.linkExpr θ (LaguerrePilot.laguerre1Expr d θ (LaguerrePilot.affine c0 c1)) x1 x2 ∧
+              LaguerrePilot.laguerre2Expr (d - 2) θ (LaguerrePilot.linkExpr θ (LaguerrePilot.affine c0 c1)) x1 x2 =
+                  c1 * θ * d ∧
+                LaguerrePilot.linkExpr θ (LaguerrePilot.laguerre1Expr d θ (LaguerrePilot.affine c0 c1)) x1 x2 =
+                  c1 * θ * d
+'LaguerrePilot.laguerre_intertwining_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.laguerreGeneratorExpr : (n : ℕ) → ℝ → ℝ → ((Fin n → ℝ) → ℝ) → (Fin n → ℝ) → ℝ
+'LaguerreGeneral.laguerreGeneratorExpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.jacobiGeneratorExpr : (n : ℕ) → ℝ → ℝ → ℝ → ((Fin n → ℝ) → ℝ) → (Fin n → ℝ) → ℝ
+'LaguerreGeneral.jacobiGeneratorExpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.jackDifferentialExpr : (n : ℕ) → ℝ → ((Fin n → ℝ) → ℝ) → (Fin n → ℝ) → ℝ
+'LaguerreGeneral.jackDifferentialExpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.b1Expr : (n : ℕ) → ((Fin n → ℝ) → ℝ) → (Fin n → ℝ) → ℝ
+'LaguerreGeneral.b1Expr' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.b2Expr : (n : ℕ) → ℝ → ((Fin n → ℝ) → ℝ) → (Fin n → ℝ) → ℝ
+'LaguerreGeneral.b2Expr' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.b3Expr : (n : ℕ) → ((Fin n → ℝ) → ℝ) → (Fin n → ℝ) → ℝ
+'LaguerreGeneral.b3Expr' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.dixonAndersonMeasureExpr : (n : ℕ) → ℝ → (Fin (n + 1) → ℝ) → MeasureTheory.Measure (Fin n → ℝ)
+'LaguerreGeneral.dixonAndersonMeasureExpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.dixonAnderson_probability : ∀ (n : ℕ),
+  0 < n →
+    ∀ (β θ : ℝ),
+      1 ≤ β →
+        θ = β / 2 →
+          ∀ (x : Fin (n + 1) → ℝ),
+            (∀ (i : Fin (n + 1)), 0 ≤ x i) →
+              StrictMono x → MeasureTheory.IsProbabilityMeasure (LaguerreGeneral.dixonAndersonMeasureExpr n θ x)
+'LaguerreGeneral.dixonAnderson_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.dixonAnderson_polynomial_integrable : ∀ (n : ℕ),
+  0 < n →
+    ∀ (β θ : ℝ),
+      1 ≤ β →
+        θ = β / 2 →
+          ∀ (p : MvPolynomial (Fin n) ℝ) (x : Fin (n + 1) → ℝ),
+            (∀ (i : Fin (n + 1)), 0 ≤ x i) →
+              StrictMono x →
+                MeasureTheory.Integrable (fun y => (MvPolynomial.eval y) p)
+                  (LaguerreGeneral.dixonAndersonMeasureExpr n θ x)
+'LaguerreGeneral.dixonAnderson_polynomial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.dixonAnderson_symmetricPolynomial_image : ∀ (n : ℕ),
+  0 < n →
+    ∀ (β θ : ℝ),
+      1 ≤ β →
+        θ = β / 2 →
+          ∀ (p : MvPolynomial (Fin n) ℝ),
+            p.IsSymmetric →
+              ∃ q,
+                q.IsSymmetric ∧
+                  q.totalDegree ≤ p.totalDegree ∧
+                    ∀ (x : Fin (n + 1) → ℝ),
+                      StrictMono x →
+                        LaguerreGeneral.dixonAndersonLinkExpr n θ (fun y => (MvPolynomial.eval y) p) x =
+                          (MvPolynomial.eval x) q
+'LaguerreGeneral.dixonAnderson_symmetricPolynomial_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.laguerre_decomposition : ∀ (n : ℕ) (d θ : ℝ) (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ),
+  LaguerreGeneral.laguerreGeneratorExpr n d θ f x =
+    2 * LaguerreGeneral.b2Expr n θ f x + θ * d * LaguerreGeneral.b1Expr n f x
+'LaguerreGeneral.laguerre_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.jacobi_decomposition : ∀ (n : ℕ) (a b θ : ℝ) (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ),
+  LaguerreGeneral.jacobiGeneratorExpr n a b θ f x =
+    2 * LaguerreGeneral.b2Expr n θ f x - 2 * LaguerreGeneral.jackDifferentialExpr n θ f x +
+        2 * θ * a * LaguerreGeneral.b1Expr n f x -
+      2 * θ * (a + b) * LaguerreGeneral.b3Expr n f x
+'LaguerreGeneral.jacobi_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.laguerre_intertwining_symmetricPolynomial : ∀ (n : ℕ),
+  0 < n →
+    ∀ (β θ d : ℝ),
+      1 ≤ β →
+        θ = β / 2 →
+          2 ≤ d →
+            ∀ (p : MvPolynomial (Fin n) ℝ),
+              p.IsSymmetric →
+                ∀ (x : Fin (n + 1) → ℝ),
+                  (∀ (i : Fin (n + 1)), 0 ≤ x i) →
+                    StrictMono x →
+                      LaguerreGeneral.laguerreGeneratorExpr (n + 1) (d - 2) θ
+                          (LaguerreGeneral.dixonAndersonLinkExpr n θ fun y => (MvPolynomial.eval y) p) x =
+                        LaguerreGeneral.dixonAndersonLinkExpr n θ
+                          (LaguerreGeneral.laguerreGeneratorExpr n d θ fun y => (MvPolynomial.eval y) p) x
+'LaguerreGeneral.laguerre_intertwining_symmetricPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.jacobi_intertwining_symmetricPolynomial : ∀ (n : ℕ),
+  0 < n →
+    ∀ (β θ a b : ℝ),
+      1 ≤ β →
+        θ = β / 2 →
+          1 ≤ a →
+            1 ≤ b →
+              ∀ (p : MvPolynomial (Fin n) ℝ),
+                p.IsSymmetric →
+                  ∀ (x : Fin (n + 1) → ℝ),
+                    (∀ (i : Fin (n + 1)), 0 ≤ x i) →
+                      (∀ (i : Fin (n + 1)), x i ≤ 1) →
+                        StrictMono x →
+                          LaguerreGeneral.jacobiGeneratorExpr (n + 1) (a - 1) (b - 1) θ
+                              (LaguerreGeneral.dixonAndersonLinkExpr n θ fun y => (MvPolynomial.eval y) p) x =
+                            LaguerreGeneral.dixonAndersonLinkExpr n θ
+                              (LaguerreGeneral.jacobiGeneratorExpr n a b θ fun y => (MvPolynomial.eval y) p) x
+'LaguerreGeneral.jacobi_intertwining_symmetricPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.laguerre_polynomial_flow_intertwining : ∀ (n : ℕ),
+  0 < n →
+    ∀ (β θ d : ℝ),
+      1 ≤ β →
+        θ = β / 2 →
+          2 ≤ d →
+            ∀ (p : MvPolynomial (Fin n) ℝ),
+              p.IsSymmetric →
+                ∃! FG,
+                  FG.1 0 = p ∧
+                    (∀ (t : ℝ),
+                        (FG.1 t).IsSymmetric ∧
+                          (FG.2 t).IsSymmetric ∧
+                            (FG.1 t).totalDegree ≤ p.totalDegree ∧ (FG.2 t).totalDegree ≤ p.totalDegree) ∧
+                      (∀ (t : ℝ) (y : Fin n → ℝ),
+                          Function.Injective y →
+                            HasDerivAt (fun s => (MvPolynomial.eval y) (FG.1 s))
+                              (LaguerreGeneral.laguerreGeneratorExpr n d θ (fun z => (MvPolynomial.eval z) (FG.1 t)) y)
+                              t) ∧
+                        (∀ (t : ℝ) (x : Fin (n + 1) → ℝ),
+                            Function.Injective x →
+                              HasDerivAt (fun s => (MvPolynomial.eval x) (FG.2 s))
+                                (LaguerreGeneral.laguerreGeneratorExpr (n + 1) (d - 2) θ
+                                  (fun z => (MvPolynomial.eval z) (FG.2 t)) x)
+                                t) ∧
+                          ∀ (t : ℝ) (x : Fin (n + 1) → ℝ),
+                            StrictMono x →
+                              LaguerreGeneral.dixonAndersonLinkExpr n θ (fun y => (MvPolynomial.eval y) (FG.1 t)) x =
+                                (MvPolynomial.eval x) (FG.2 t)
+'LaguerreGeneral.laguerre_polynomial_flow_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.jacobi_polynomial_flow_intertwining : ∀ (n : ℕ),
+  0 < n →
+    ∀ (β θ a b : ℝ),
+      1 ≤ β →
+        θ = β / 2 →
+          1 ≤ a →
+            1 ≤ b →
+              ∀ (p : MvPolynomial (Fin n) ℝ),
+                p.IsSymmetric →
+                  ∃! FG,
+                    FG.1 0 = p ∧
+                      (∀ (t : ℝ),
+                          (FG.1 t).IsSymmetric ∧
+                            (FG.2 t).IsSymmetric ∧
+                              (FG.1 t).totalDegree ≤ p.totalDegree ∧ (FG.2 t).totalDegree ≤ p.totalDegree) ∧
+                        (∀ (t : ℝ) (y : Fin n → ℝ),
+                            Function.Injective y →
+                              HasDerivAt (fun s => (MvPolynomial.eval y) (FG.1 s))
+                                (LaguerreGeneral.jacobiGeneratorExpr n a b θ (fun z => (MvPolynomial.eval z) (FG.1 t))
+                                  y)
+                                t) ∧
+                          (∀ (t : ℝ) (x : Fin (n + 1) → ℝ),
+                              Function.Injective x →
+                                HasDerivAt (fun s => (MvPolynomial.eval x) (FG.2 s))
+                                  (LaguerreGeneral.jacobiGeneratorExpr (n + 1) (a - 1) (b - 1) θ
+                                    (fun z => (MvPolynomial.eval z) (FG.2 t)) x)
+                                  t) ∧
+                            ∀ (t : ℝ) (x : Fin (n + 1) → ℝ),
+                              StrictMono x →
+                                LaguerreGeneral.dixonAndersonLinkExpr n θ (fun y => (MvPolynomial.eval y) (FG.1 t)) x =
+                                  (MvPolynomial.eval x) (FG.2 t)
+'LaguerreGeneral.jacobi_polynomial_flow_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LaguerreGeneral.Internal.exists_weak_start_laguerre_source_sde : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure P] (n : ℕ) (B : Fin n → NNReal → Ω → ℝ)
+  (hB : ∀ (i : Fin n), ProbabilityTheory.IsBrownianReal (B i) P) (ℱ : MeasureTheory.Filtration NNReal mΩ)
+  (hBa : ∀ (i : Fin n), MeasureTheory.StronglyAdapted ℱ (B i))
+  (hind :
+    ∀ (i : Fin n) (s t : NNReal),
+      s ≤ t → ProbabilityTheory.Indep (MeasurableSpace.comap (fun ω => B i t ω - B i s ω) inferInstance) (↑ℱ s) P),
+  (∀ (i j : Fin n),
+      i ≠ j →
+        ∀ (s t : NNReal),
+          s ≤ t → ProbabilityTheory.IndepFun (fun ω => B i t ω - B i s ω) (fun ω => B j t ω - B j s ω) P) →
+    (∀ (i j : Fin n),
+        i ≠ j →
+          ∀ (s t : NNReal),
+            s ≤ t →
+              ProbabilityTheory.Indep
+                (MeasurableSpace.comap (fun ω => (B i t ω - B i s ω, B j t ω - B j s ω)) inferInstance) (↑ℱ s) P) →
+      ∀ (d θ : ℝ),
+        0 ≤ d →
+          1 / 2 ≤ θ →
+            ∀ (x : Fin n → ℝ),
+              Monotone x →
+                (∀ (i : Fin n), 0 ≤ x i) →
+                  ∃ Y J,
+                    (Y 0 =ᵐ[P] fun _ω => x) ∧
+                      MeasureTheory.StronglyAdapted ℱ Y ∧
+                        (∀ᵐ (ω : Ω) ∂P, Continuous fun t => Y t ω) ∧
+                          (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), Monotone (Y t ω) ∧ ∀ (i : Fin n), 0 ≤ Y t ω i) ∧
+                            (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), 0 < t → StrictMono (Y t ω)) ∧
+                              MeasureTheory.StronglyAdapted ℱ J ∧
+                                (∀ᵐ (ω : Ω) ∂P, Continuous fun t => J t ω) ∧
+                                  (∀ (i : Fin n),
+                                      MeasureTheory.Martingale (fun t ω => J t ω i) ℱ P ∧
+                                        (∀ (t : NNReal), MeasureTheory.MemLp (fun ω => J t ω i) 2 P) ∧
+                                          ∀ (S : NNReal),
+                                            ∃ H,
+                                              ↑↑↑H =ᵐ[MeasureTheory.volume.prod P]
+                                                  LaguerreGeneral.Internal.horizonIntegrand
+                                                    (fun t ω => LaguerreGeneral.Internal.laguerreItoDiffusion (Y t ω i))
+                                                    S ∧
+                                                (fun ω => J S ω i) =ᵐ[P]
+                                                  ↑↑((LaguerreGeneral.Internal.itoTerminalIsometry ⋯ ℱ ⋯ ⋯) H)) ∧
+                                    (∀ (i : Fin n),
+                                        ∀ᵐ (ω : Ω) ∂P,
+                                          ∀ (s t : ℝ),
+                                            IntervalIntegrable
+                                              (fun r =>
+                                                LaguerreGeneral.Internal.laguerreItoDrift n d θ (Y r.toNNReal ω) i)
+                                              MeasureTheory.volume s t) ∧
+                                      (∀ᵐ (ω : Ω) ∂P,
+                                          ∀ (t : NNReal) (i : Fin n),
+                                            Y t ω i =
+                                              Y 0 ω i + J t ω i +
+                                                ∫ (r : ℝ) in Set.Ioc 0 ↑t,
+                                                  LaguerreGeneral.Internal.laguerreItoDrift n d θ (Y r.toNNReal ω) i) ∧
+                                        (∀ (i : Fin n) (S : NNReal),
+                                            ∃ H,
+                                              ↑↑↑H =ᵐ[MeasureTheory.volume.prod P]
+                                                  LaguerreGeneral.Internal.horizonIntegrand
+                                                    (fun t ω => LaguerreGeneral.Internal.laguerreItoDiffusion (Y t ω i))
+                                                    S ∧
+                                                (fun ω =>
+                                                    Y S ω i - Y 0 ω i -
+                                                      ∫ (r : ℝ) in Set.Ioc 0 ↑S,
+                                                        LaguerreGeneral.Internal.laguerreItoDrift n d θ (Y r.toNNReal ω)
+                                                          i) =ᵐ[P]
+                                                  ↑↑((LaguerreGeneral.Internal.itoTerminalIsometry ⋯ ℱ ⋯ ⋯) H)) ∧
+                                          (∀ᵐ (ω : Ω) ∂P,
+                                              ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+                                                Function.Injective (Y r.toNNReal ω)) ∧
+                                            LaguerreGeneral.Internal.HasUniformExponentialTraceMoments n P Y
+'LaguerreGeneral.Internal.exists_weak_start_laguerre_source_sde' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.exists_weak_start_jacobi_source_sde : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure P] (n : ℕ) (B : Fin n → NNReal → Ω → ℝ)
+  (hB : ∀ (i : Fin n), ProbabilityTheory.IsBrownianReal (B i) P) (ℱ : MeasureTheory.Filtration NNReal mΩ)
+  (hBa : ∀ (i : Fin n), MeasureTheory.StronglyAdapted ℱ (B i))
+  (hind :
+    ∀ (i : Fin n) (s t : NNReal),
+      s ≤ t → ProbabilityTheory.Indep (MeasurableSpace.comap (fun ω => B i t ω - B i s ω) inferInstance) (↑ℱ s) P),
+  (∀ (i j : Fin n),
+      i ≠ j →
+        ∀ (s t : NNReal),
+          s ≤ t → ProbabilityTheory.IndepFun (fun ω => B i t ω - B i s ω) (fun ω => B j t ω - B j s ω) P) →
+    (∀ (i j : Fin n),
+        i ≠ j →
+          ∀ (s t : NNReal),
+            s ≤ t →
+              ProbabilityTheory.Indep
+                (MeasurableSpace.comap (fun ω => (B i t ω - B i s ω, B j t ω - B j s ω)) inferInstance) (↑ℱ s) P) →
+      ∀ (a b θ : ℝ),
+        0 ≤ a →
+          0 ≤ b →
+            1 / 2 ≤ θ →
+              ∀ (x : ↑(LaguerreGeneral.Internal.orderedUnitCube n)),
+                ∃ Y J,
+                  (Y 0 =ᵐ[P] fun _ω => ↑x) ∧
+                    MeasureTheory.StronglyAdapted ℱ Y ∧
+                      (∀ᵐ (ω : Ω) ∂P, Continuous fun t => Y t ω) ∧
+                        (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), Y t ω ∈ LaguerreGeneral.Internal.orderedUnitCube n) ∧
+                          (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), 0 < t → StrictMono (Y t ω)) ∧
+                            MeasureTheory.StronglyAdapted ℱ J ∧
+                              (∀ᵐ (ω : Ω) ∂P, Continuous fun t => J t ω) ∧
+                                (∀ (i : Fin n),
+                                    MeasureTheory.Martingale (fun t ω => J t ω i) ℱ P ∧
+                                      (∀ (t : NNReal), MeasureTheory.MemLp (fun ω => J t ω i) 2 P) ∧
+                                        ∀ (S : NNReal),
+                                          ∃ H,
+                                            ↑↑↑H =ᵐ[MeasureTheory.volume.prod P]
+                                                LaguerreGeneral.Internal.horizonIntegrand
+                                                  (fun t ω => LaguerreGeneral.Internal.jacobiItoDiffusion (Y t ω i)) S ∧
+                                              (fun ω => J S ω i) =ᵐ[P]
+                                                ↑↑((LaguerreGeneral.Internal.itoTerminalIsometry ⋯ ℱ ⋯ ⋯) H)) ∧
+                                  (∀ (i : Fin n),
+                                      ∀ᵐ (ω : Ω) ∂P,
+                                        ∀ (s t : ℝ),
+                                          IntervalIntegrable
+                                            (fun r =>
+                                              LaguerreGeneral.Internal.jacobiItoDrift n a b θ (Y r.toNNReal ω) i)
+                                            MeasureTheory.volume s t) ∧
+                                    (∀ᵐ (ω : Ω) ∂P,
+                                        ∀ (t : NNReal) (i : Fin n),
+                                          Y t ω i =
+                                            Y 0 ω i + J t ω i +
+                                              ∫ (r : ℝ) in Set.Ioc 0 ↑t,
+                                                LaguerreGeneral.Internal.jacobiItoDrift n a b θ (Y r.toNNReal ω) i) ∧
+                                      (∀ (i : Fin n) (S : NNReal),
+                                          ∃ H,
+                                            ↑↑↑H =ᵐ[MeasureTheory.volume.prod P]
+                                                LaguerreGeneral.Internal.horizonIntegrand
+                                                  (fun t ω => LaguerreGeneral.Internal.jacobiItoDiffusion (Y t ω i)) S ∧
+                                              (fun ω =>
+                                                  Y S ω i - Y 0 ω i -
+                                                    ∫ (r : ℝ) in Set.Ioc 0 ↑S,
+                                                      LaguerreGeneral.Internal.jacobiItoDrift n a b θ (Y r.toNNReal ω)
+                                                        i) =ᵐ[P]
+                                                ↑↑((LaguerreGeneral.Internal.itoTerminalIsometry ⋯ ℱ ⋯ ⋯) H)) ∧
+                                        ∀ᵐ (ω : Ω) ∂P,
+                                          ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+                                            Function.Injective (Y r.toNNReal ω)
+'LaguerreGeneral.Internal.exists_weak_start_jacobi_source_sde' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.nonempty_canonical_laguerreSourceSolution : ∀ (n : ℕ) (d θ : ℝ),
+  0 ≤ d →
+    1 / 2 ≤ θ →
+      ∀ (x : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n)),
+        Nonempty
+          (LaguerreGeneral.Internal.LaguerreSourceSolution (LaguerreGeneral.Internal.faithfulFilteredBrownianBasis n) d
+            θ x)
+'LaguerreGeneral.Internal.nonempty_canonical_laguerreSourceSolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.nonempty_canonical_jacobiSourceSolution : ∀ (n : ℕ) (a b θ : ℝ),
+  0 ≤ a →
+    0 ≤ b →
+      1 / 2 ≤ θ →
+        ∀ (x : ↑(LaguerreGeneral.Internal.orderedUnitCube n)),
+          Nonempty
+            (LaguerreGeneral.Internal.JacobiSourceSolution (LaguerreGeneral.Internal.faithfulFilteredBrownianBasis n) a
+              b θ x)
+'LaguerreGeneral.Internal.nonempty_canonical_jacobiSourceSolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.exists_faithful_filtered_brownian_basis : ∀ (n : ℕ),
+  ∃ P,
+    MeasureTheory.IsProbabilityMeasure P ∧
+      Nonempty (LaguerreGeneral.Internal.SourceBrownianBasis n (LaguerreGeneral.Internal.FaithfulBrownianSpace n) P)
+'LaguerreGeneral.Internal.exists_faithful_filtered_brownian_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.FiniteProductBrownianBasis.increments_independent : ∀ {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {B : NNReal → Ω → ℝ}
+  (n : ℕ),
+  ProbabilityTheory.IsBrownianReal B P →
+    ∀ (hm : ∀ (t : NNReal), Measurable (B t)) (s t : NNReal),
+      s ≤ t →
+        ProbabilityTheory.Indep (MeasurableSpace.comap (fun ω i => B t (ω i) - B s (ω i)) inferInstance)
+          (↑(LaguerreGeneral.Internal.FiniteProductBrownianBasis.filtration n B hm) s)
+          (MeasureTheory.Measure.pi fun x => P)
+'LaguerreGeneral.Internal.FiniteProductBrownianBasis.increments_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.laguerre_synchronous_l1_contraction : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure P] (n : ℕ) (d θ : ℝ),
+  0 ≤ θ →
+    ∀ (B : Fin n → NNReal → Ω → ℝ) (hB : ∀ (i : Fin n), ProbabilityTheory.IsBrownianReal (B i) P)
+      (ℱ : MeasureTheory.Filtration NNReal mΩ) (hBa : ∀ (i : Fin n), MeasureTheory.StronglyAdapted ℱ (B i))
+      (hind :
+        ∀ (i : Fin n) (s t : NNReal),
+          s ≤ t → ProbabilityTheory.Indep (MeasurableSpace.comap (fun ω => B i t ω - B i s ω) inferInstance) (↑ℱ s) P)
+      (X Y : NNReal → Ω → Fin n → ℝ),
+      MeasureTheory.StronglyAdapted ℱ X →
+        MeasureTheory.StronglyAdapted ℱ Y →
+          (∀ᵐ (ω : Ω) ∂P, Continuous fun t => X t ω) →
+            (∀ᵐ (ω : Ω) ∂P, Continuous fun t => Y t ω) →
+              (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal) (i : Fin n), 0 ≤ X t ω i) →
+                (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal) (i : Fin n), 0 ≤ Y t ω i) →
+                  (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), Monotone (X t ω)) →
+                    (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), Monotone (Y t ω)) →
+                      (∀ᵐ (ω : Ω) ∂P,
+                          ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0), Function.Injective (X r.toNNReal ω)) →
+                        (∀ᵐ (ω : Ω) ∂P,
+                            ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+                              Function.Injective (Y r.toNNReal ω)) →
+                          (∀ (i : Fin n),
+                              ∀ᵐ (ω : Ω) ∂P,
+                                ∀ (s t : ℝ),
+                                  IntervalIntegrable
+                                    (fun r => LaguerreGeneral.Internal.laguerreItoDrift n d θ (X r.toNNReal ω) i)
+                                    MeasureTheory.volume s t) →
+                            (∀ (i : Fin n),
+                                ∀ᵐ (ω : Ω) ∂P,
+                                  ∀ (s t : ℝ),
+                                    IntervalIntegrable
+                                      (fun r => LaguerreGeneral.Internal.laguerreItoDrift n d θ (Y r.toNNReal ω) i)
+                                      MeasureTheory.volume s t) →
+                              (∀ (i : Fin n) (S : NNReal),
+                                  ∃ H,
+                                    ↑↑↑H =ᵐ[MeasureTheory.volume.prod P]
+                                        LaguerreGeneral.Internal.horizonIntegrand
+                                          (fun t ω => LaguerreGeneral.Internal.laguerreItoDiffusion (X t ω i)) S ∧
+                                      (fun ω =>
+                                          X S ω i - X 0 ω i -
+                                            ∫ (r : ℝ) in Set.Ioc 0 ↑S,
+                                              LaguerreGeneral.Internal.laguerreItoDrift n d θ (X r.toNNReal ω) i) =ᵐ[P]
+                                        ↑↑((LaguerreGeneral.Internal.itoTerminalIsometry ⋯ ℱ ⋯ ⋯) H)) →
+                                (∀ (i : Fin n) (S : NNReal),
+                                    ∃ H,
+                                      ↑↑↑H =ᵐ[MeasureTheory.volume.prod P]
+                                          LaguerreGeneral.Internal.horizonIntegrand
+                                            (fun t ω => LaguerreGeneral.Internal.laguerreItoDiffusion (Y t ω i)) S ∧
+                                        (fun ω =>
+                                            Y S ω i - Y 0 ω i -
+                                              ∫ (r : ℝ) in Set.Ioc 0 ↑S,
+                                                LaguerreGeneral.Internal.laguerreItoDrift n d θ (Y r.toNNReal ω)
+                                                  i) =ᵐ[P]
+                                          ↑↑((LaguerreGeneral.Internal.itoTerminalIsometry ⋯ ℱ ⋯ ⋯) H)) →
+                                  MeasureTheory.Integrable (fun ω => ∑ i, |X 0 ω i - Y 0 ω i|) P →
+                                    ∀ (T : NNReal),
+                                      MeasureTheory.Integrable (fun ω => ∑ i, |X T ω i - Y T ω i|) P ∧
+                                        ∫ (ω : Ω), ∑ i, |X T ω i - Y T ω i| ∂P ≤ ∫ (ω : Ω), ∑ i, |X 0 ω i - Y 0 ω i| ∂P
+'LaguerreGeneral.Internal.laguerre_synchronous_l1_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.jacobi_synchronous_pathwise_unique : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure P] (n : ℕ) (a b θ : ℝ),
+  0 ≤ a →
+    0 ≤ b →
+      0 ≤ θ →
+        ∀ (B : Fin n → NNReal → Ω → ℝ) (hB : ∀ (i : Fin n), ProbabilityTheory.IsBrownianReal (B i) P)
+          (ℱ : MeasureTheory.Filtration NNReal mΩ) (hBa : ∀ (i : Fin n), MeasureTheory.StronglyAdapted ℱ (B i))
+          (hind :
+            ∀ (i : Fin n) (s t : NNReal),
+              s ≤ t →
+                ProbabilityTheory.Indep (MeasurableSpace.comap (fun ω => B i t ω - B i s ω) inferInstance) (↑ℱ s) P)
+          (X Y : NNReal → Ω → Fin n → ℝ),
+          MeasureTheory.StronglyAdapted ℱ X →
+            MeasureTheory.StronglyAdapted ℱ Y →
+              (∀ᵐ (ω : Ω) ∂P, Continuous fun t => X t ω) →
+                (∀ᵐ (ω : Ω) ∂P, Continuous fun t => Y t ω) →
+                  (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), X t ω ∈ Set.Icc 0 1) →
+                    (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), Y t ω ∈ Set.Icc 0 1) →
+                      (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), Monotone (X t ω)) →
+                        (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), Monotone (Y t ω)) →
+                          (∀ᵐ (ω : Ω) ∂P,
+                              ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+                                Function.Injective (X r.toNNReal ω)) →
+                            (∀ᵐ (ω : Ω) ∂P,
+                                ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+                                  Function.Injective (Y r.toNNReal ω)) →
+                              (∀ (i : Fin n),
+                                  ∀ᵐ (ω : Ω) ∂P,
+                                    ∀ (s t : ℝ),
+                                      IntervalIntegrable
+                                        (fun r => LaguerreGeneral.Internal.jacobiItoDrift n a b θ (X r.toNNReal ω) i)
+                                        MeasureTheory.volume s t) →
+                                (∀ (i : Fin n),
+                                    ∀ᵐ (ω : Ω) ∂P,
+                                      ∀ (s t : ℝ),
+                                        IntervalIntegrable
+                                          (fun r => LaguerreGeneral.Internal.jacobiItoDrift n a b θ (Y r.toNNReal ω) i)
+                                          MeasureTheory.volume s t) →
+                                  (∀ (i : Fin n) (S : NNReal),
+                                      ∃ H,
+                                        ↑↑↑H =ᵐ[MeasureTheory.volume.prod P]
+                                            LaguerreGeneral.Internal.horizonIntegrand
+                                              (fun t ω => LaguerreGeneral.Internal.jacobiItoDiffusion (X t ω i)) S ∧
+                                          (fun ω =>
+                                              X S ω i - X 0 ω i -
+                                                ∫ (r : ℝ) in Set.Ioc 0 ↑S,
+                                                  LaguerreGeneral.Internal.jacobiItoDrift n a b θ (X r.toNNReal ω)
+                                                    i) =ᵐ[P]
+                                            ↑↑((LaguerreGeneral.Internal.itoTerminalIsometry ⋯ ℱ ⋯ ⋯) H)) →
+                                    (∀ (i : Fin n) (S : NNReal),
+                                        ∃ H,
+                                          ↑↑↑H =ᵐ[MeasureTheory.volume.prod P]
+                                              LaguerreGeneral.Internal.horizonIntegrand
+                                                (fun t ω => LaguerreGeneral.Internal.jacobiItoDiffusion (Y t ω i)) S ∧
+                                            (fun ω =>
+                                                Y S ω i - Y 0 ω i -
+                                                  ∫ (r : ℝ) in Set.Ioc 0 ↑S,
+                                                    LaguerreGeneral.Internal.jacobiItoDrift n a b θ (Y r.toNNReal ω)
+                                                      i) =ᵐ[P]
+                                              ↑↑((LaguerreGeneral.Internal.itoTerminalIsometry ⋯ ℱ ⋯ ⋯) H)) →
+                                      X 0 =ᵐ[P] Y 0 → ∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), X t ω = Y t ω
+'LaguerreGeneral.Internal.jacobi_synchronous_pathwise_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LaguerreGeneral.Internal.laguerreSourceTransitionKernel_source_law : ∀ {n : ℕ} {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+  (D : LaguerreGeneral.Internal.SourceBrownianBasis n Ω P) (d θ : ℝ) (hd : 0 ≤ d) (hθ : 1 / 2 ≤ θ) (T : NNReal)
+  (x : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n)) {Ξ : Type u_2} [inst_2 : MeasurableSpace Ξ]
+  {Q : MeasureTheory.Measure Ξ} [inst_3 : MeasureTheory.IsProbabilityMeasure Q]
+  {E : LaguerreGeneral.Internal.SourceBrownianBasis n Ξ Q}
+  (S : LaguerreGeneral.Internal.LaguerreSourceSolution E d θ x),
+  MeasureTheory.Measure.map Subtype.val ((LaguerreGeneral.Internal.laguerreSourceTransitionKernel D d θ hd hθ T) x) =
+    MeasureTheory.Measure.map (S.Y T) Q
+'LaguerreGeneral.Internal.laguerreSourceTransitionKernel_source_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.jacobiSourceTransitionKernel_source_law : ∀ {n : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+  (D : LaguerreGeneral.Internal.JacobiSourceBrownianBasis n Ω P) (a b θ : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hθ : 1 / 2 ≤ θ)
+  (T : NNReal) (x : ↑(LaguerreGeneral.Internal.orderedUnitCube n)) {Ξ : Type u_2} [inst_2 : MeasurableSpace Ξ]
+  {Q : MeasureTheory.Measure Ξ} [inst_3 : MeasureTheory.IsProbabilityMeasure Q]
+  {E : LaguerreGeneral.Internal.JacobiSourceBrownianBasis n Ξ Q}
+  (S : LaguerreGeneral.Internal.JacobiSourceSolution E a b θ x),
+  MeasureTheory.Measure.map Subtype.val ((LaguerreGeneral.Internal.jacobiSourceTransitionKernel D a b θ ha hb hθ T) x) =
+    MeasureTheory.Measure.map (S.Y T) Q
+'LaguerreGeneral.Internal.jacobiSourceTransitionKernel_source_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.LaguerreSourceSolution.markov_condExp : ∀ {n : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+  {D : LaguerreGeneral.Internal.SourceBrownianBasis n Ω P} {d θ : ℝ}
+  {x : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n)}
+  (S : LaguerreGeneral.Internal.LaguerreSourceSolution D d θ x) (hd : 0 ≤ d) (hθ : 1 / 2 ≤ θ) (s t : NNReal)
+  (f : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n) → ℝ),
+  Measurable f →
+    ∀ (C : ℝ),
+      (∀ (y : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n)), ‖f y‖ ≤ C) →
+        P[fun ω => f (S.orderedState (s + t) ω) | ↑D.filtration s] =ᵐ[P] fun ω =>
+          ∫ (y : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n)),
+            f y ∂(LaguerreGeneral.Internal.laguerreSourceTransitionKernel D d θ hd hθ t) (S.orderedState s ω)
+'LaguerreGeneral.Internal.LaguerreSourceSolution.markov_condExp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.JacobiSourceSolution.markov_condExp : ∀ {n : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+  {D : LaguerreGeneral.Internal.JacobiSourceBrownianBasis n Ω P} {a b θ : ℝ}
+  {x : ↑(LaguerreGeneral.Internal.orderedUnitCube n)} (S : LaguerreGeneral.Internal.JacobiSourceSolution D a b θ x)
+  (ha : 0 ≤ a) (hb : 0 ≤ b) (hθ : 1 / 2 ≤ θ) (s t : NNReal) (f : ↑(LaguerreGeneral.Internal.orderedUnitCube n) → ℝ),
+  Measurable f →
+    ∀ (C : ℝ),
+      (∀ (y : ↑(LaguerreGeneral.Internal.orderedUnitCube n)), ‖f y‖ ≤ C) →
+        P[fun ω => f (S.orderedState (s + t) ω) | ↑D.filtration s] =ᵐ[P] fun ω =>
+          ∫ (y : ↑(LaguerreGeneral.Internal.orderedUnitCube n)),
+            f y ∂(LaguerreGeneral.Internal.jacobiSourceTransitionKernel D a b θ ha hb hθ t) (S.orderedState s ω)
+'LaguerreGeneral.Internal.JacobiSourceSolution.markov_condExp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.continuous_laguerreSourceTransitionKernel_integral : ∀ {n : ℕ} {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+  (D : LaguerreGeneral.Internal.SourceBrownianBasis n Ω P) (d θ : ℝ) (hd : 0 ≤ d) (hθ : 1 / 2 ≤ θ)
+  (f : BoundedContinuousFunction ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n) ℝ),
+  Continuous fun z =>
+    ∫ (y : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n)),
+      f y ∂(LaguerreGeneral.Internal.laguerreSourceTransitionKernel D d θ hd hθ z.1) z.2
+'LaguerreGeneral.Internal.continuous_laguerreSourceTransitionKernel_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.continuous_jacobiSourceTransitionKernel_integral : ∀ {n : ℕ} {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+  (D : LaguerreGeneral.Internal.JacobiSourceBrownianBasis n Ω P) (a b θ : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hθ : 1 / 2 ≤ θ)
+  (f : BoundedContinuousFunction ↑(LaguerreGeneral.Internal.orderedUnitCube n) ℝ),
+  Continuous fun z =>
+    ∫ (y : ↑(LaguerreGeneral.Internal.orderedUnitCube n)),
+      f y ∂(LaguerreGeneral.Internal.jacobiSourceTransitionKernel D a b θ ha hb hθ z.1) z.2
+'LaguerreGeneral.Internal.continuous_jacobiSourceTransitionKernel_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.canonical_laguerre_kernel_semigroup : ∀ (n : ℕ) (d θ : ℝ) (hd : 0 ≤ d) (hθ : 1 / 2 ≤ θ)
+  (s t : NNReal),
+  LaguerreGeneral.Internal.canonicalLaguerreTransitionKernel n d θ hd hθ (s + t) =
+    (LaguerreGeneral.Internal.canonicalLaguerreTransitionKernel n d θ hd hθ t).comp
+      (LaguerreGeneral.Internal.canonicalLaguerreTransitionKernel n d θ hd hθ s)
+'LaguerreGeneral.Internal.canonical_laguerre_kernel_semigroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.canonical_jacobi_kernel_semigroup : ∀ (n : ℕ) (a b θ : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+  (hθ : 1 / 2 ≤ θ) (s t : NNReal),
+  LaguerreGeneral.Internal.canonicalJacobiTransitionKernel n a b θ ha hb hθ (s + t) =
+    (LaguerreGeneral.Internal.canonicalJacobiTransitionKernel n a b θ ha hb hθ t).comp
+      (LaguerreGeneral.Internal.canonicalJacobiTransitionKernel n a b θ ha hb hθ s)
+'LaguerreGeneral.Internal.canonical_jacobi_kernel_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.Internal.canonical_laguerre_kernel_intertwining : ∀ (n : ℕ) (d θ : ℝ) (hd : 2 ≤ d) (hθ : 1 / 2 ≤ θ)
+  (T : NNReal),
+  (LaguerreGeneral.Internal.dixonAndersonNonnegativeOrderedKernel n θ ⋯).comp
+      (LaguerreGeneral.Internal.canonicalLaguerreTransitionKernel (n + 1) (d - 2) θ ⋯ hθ T) =
+    (LaguerreGeneral.Internal.canonicalLaguerreTransitionKernel n d θ ⋯ hθ T).comp
+      (LaguerreGeneral.Internal.dixonAndersonNonnegativeOrderedKernel n θ ⋯)
+'LaguerreGeneral.Internal.canonical_laguerre_kernel_intertwining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.canonical_jacobi_kernel_intertwining : ∀ (n : ℕ) (a b θ : ℝ) (ha : 1 ≤ a) (hb : 1 ≤ b)
+  (hθ : 1 / 2 ≤ θ) (T : NNReal),
+  (LaguerreGeneral.Internal.dixonAndersonOrderedKernel n θ ⋯).comp
+      (LaguerreGeneral.Internal.canonicalJacobiTransitionKernel (n + 1) (a - 1) (b - 1) θ ⋯ ⋯ hθ T) =
+    (LaguerreGeneral.Internal.canonicalJacobiTransitionKernel n a b θ ⋯ ⋯ hθ T).comp
+      (LaguerreGeneral.Internal.dixonAndersonOrderedKernel n θ ⋯)
+'LaguerreGeneral.Internal.canonical_jacobi_kernel_intertwining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.jacobi_ensemble_intertwining : ∀ (n : ℕ) (a b θ : ℝ),
+  1 < a →
+    1 < b →
+      ∀ (hθ : 1 / 2 ≤ θ),
+        (LaguerreGeneral.Internal.jacobiEnsembleMeasure (n + 1) (a - 1) (b - 1) θ).bind
+            ⇑(LaguerreGeneral.Internal.dixonAndersonOrderedKernel n θ ⋯) =
+          LaguerreGeneral.Internal.jacobiEnsembleMeasure n a b θ
+'LaguerreGeneral.Internal.jacobi_ensemble_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.Internal.eq3_normalized_density_on_closedChamber : ∀ (n : ℕ) (a b β : ℝ),
+  MeasureTheory.Measure.map Subtype.val (LaguerreGeneral.Internal.jacobiEnsembleMeasure n a b (β / 2)) =
+    (LaguerreGeneral.Internal.jacobiEnsembleMass n a b (β / 2))⁻¹ •
+      (MeasureTheory.volume.restrict (LaguerreGeneral.Internal.orderedUnitCube n)).withDensity fun x =>
+        ENNReal.ofReal
+          ((∏ i, x i ^ (β / 2 * a - 1) * (1 - x i) ^ (β / 2 * b - 1)) * ∏ i, ∏ j with i < j, |x j - x i| ^ β)
+'LaguerreGeneral.Internal.eq3_normalized_density_on_closedChamber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.eq3_normalizing_constant_on_closedChamber : ∀ (n : ℕ) (a b β : ℝ),
+  LaguerreGeneral.Internal.jacobiEnsembleMass n a b (β / 2) =
+    ∫⁻ (x : Fin n → ℝ) in LaguerreGeneral.Internal.orderedUnitCube n,
+      ENNReal.ofReal ((∏ i, x i ^ (β / 2 * a - 1) * (1 - x i) ^ (β / 2 * b - 1)) * ∏ i, ∏ j with i < j, |x j - x i| ^ β)
+'LaguerreGeneral.Internal.eq3_normalizing_constant_on_closedChamber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.isProbabilityMeasure_jacobiEnsembleMeasure : ∀ (n : ℕ) (a b θ : ℝ),
+  0 < a → 0 < b → 0 < θ → MeasureTheory.IsProbabilityMeasure (LaguerreGeneral.Internal.jacobiEnsembleMeasure n a b θ)
+'LaguerreGeneral.Internal.isProbabilityMeasure_jacobiEnsembleMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.jacobiEnsembleMeasure_stationary : ∀ (n : ℕ) (a b θ : ℝ) (ha : 0 < a) (hb : 0 < b)
+  (hθ : 1 / 2 ≤ θ) (T : NNReal),
+  (LaguerreGeneral.Internal.jacobiEnsembleMeasure n a b θ).bind
+      ⇑(LaguerreGeneral.Internal.canonicalJacobiTransitionKernel n a b θ ⋯ ⋯ hθ T) =
+    LaguerreGeneral.Internal.jacobiEnsembleMeasure n a b θ
+'LaguerreGeneral.Internal.jacobiEnsembleMeasure_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.Internal.jacobiEnsembleMeasure_unique_stationary : ∀ (n : ℕ) (a b θ : ℝ) (ha : 0 < a) (hb : 0 < b)
+  (hθ : 1 / 2 ≤ θ) (μ : MeasureTheory.Measure ↑(LaguerreGeneral.Internal.orderedUnitCube n))
+  [MeasureTheory.IsProbabilityMeasure μ],
+  (∀ (T : NNReal), μ.bind ⇑(LaguerreGeneral.Internal.canonicalJacobiTransitionKernel n a b θ ⋯ ⋯ hθ T) = μ) →
+    μ = LaguerreGeneral.Internal.jacobiEnsembleMeasure n a b θ
+'LaguerreGeneral.Internal.jacobiEnsembleMeasure_unique_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.dixonAnderson_probability_of_pos : ∀ (n : ℕ) (θ : ℝ),
+  0 < θ →
+    ∀ (x : Fin (n + 1) → ℝ),
+      StrictMono x → MeasureTheory.IsProbabilityMeasure (LaguerreGeneral.dixonAndersonMeasureExpr n θ x)
+'LaguerreGeneral.Internal.dixonAnderson_probability_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.Internal.dixonAndersonNonnegativeKernel_strict : ∀ (n : ℕ) (θ : ℝ) (hθ : 0 < θ)
+  (x : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber (n + 1))),
+  StrictMono ↑x →
+    (LaguerreGeneral.Internal.dixonAndersonNonnegativeKernel n θ hθ) x = LaguerreGeneral.dixonAndersonMeasureExpr n θ ↑x
+'LaguerreGeneral.Internal.dixonAndersonNonnegativeKernel_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.dixonAndersonBoundaryKernel_strict : ∀ (n : ℕ) (θ : ℝ) (hθ : 0 < θ)
+  (x : ↑(LaguerreGeneral.Internal.strictOrderedUnitCube (n + 1))),
+  (LaguerreGeneral.Internal.dixonAndersonBoundaryKernel n θ hθ)
+      (LaguerreGeneral.Internal.strictOrderedCubeInclusion (n + 1) x) =
+    LaguerreGeneral.dixonAndersonMeasureExpr n θ ↑x
+'LaguerreGeneral.Internal.dixonAndersonBoundaryKernel_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.Internal.exists_unique_continuous_dixonAnderson_nonnegative_extension : ∀ (n : ℕ) (θ : ℝ),
+  0 < θ →
+    ∃! F,
+      ∀ (x : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber (n + 1))),
+        StrictMono ↑x → MeasureTheory.Measure.map Subtype.val ↑(F x) = LaguerreGeneral.dixonAndersonMeasureExpr n θ ↑x
+'LaguerreGeneral.Internal.exists_unique_continuous_dixonAnderson_nonnegative_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.exists_unique_continuous_dixonAnderson_cube_extension : ∀ (n : ℕ) (θ : ℝ) (hθ : 0 < θ),
+  ∃! F,
+    ∀ (x : ↑(LaguerreGeneral.Internal.strictOrderedUnitCube (n + 1))),
+      F (LaguerreGeneral.Internal.strictOrderedCubeInclusion (n + 1) x) =
+        LaguerreGeneral.Internal.dixonAndersonOrderedCubeLaw n θ hθ x
+'LaguerreGeneral.Internal.exists_unique_continuous_dixonAnderson_cube_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.dixonAndersonBoundaryKernel_ae_interlacing : ∀ (n : ℕ) (θ : ℝ) (hθ : 0 < θ)
+  (x : ↑(LaguerreGeneral.Internal.orderedUnitCube (n + 1))),
+  ∀ᵐ (y : Fin n → ℝ) ∂(LaguerreGeneral.Internal.dixonAndersonBoundaryKernel n θ hθ) x,
+    y ∈ LaguerreGeneral.interlacingRegion n ↑x
+'LaguerreGeneral.Internal.dixonAndersonBoundaryKernel_ae_interlacing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.dixonAndersonNonnegativeKernel_ae_interlacing : ∀ (n : ℕ) (θ : ℝ) (hθ : 0 < θ)
+  (x : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber (n + 1))),
+  ∀ᵐ (y : Fin n → ℝ) ∂(LaguerreGeneral.Internal.dixonAndersonNonnegativeKernel n θ hθ) x,
+    y ∈ LaguerreGeneral.interlacingRegion n ↑x
+'LaguerreGeneral.Internal.dixonAndersonNonnegativeKernel_ae_interlacing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.laguerre_source_trace_equation : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure P] (n : ℕ) (d θ : ℝ)
+  (B : Fin n → NNReal → Ω → ℝ) (hB : ∀ (i : Fin n), ProbabilityTheory.IsBrownianReal (B i) P)
+  (ℱ : MeasureTheory.Filtration NNReal mΩ) (hBa : ∀ (i : Fin n), MeasureTheory.StronglyAdapted ℱ (B i))
+  (hind :
+    ∀ (i : Fin n) (s t : NNReal),
+      s ≤ t → ProbabilityTheory.Indep (MeasurableSpace.comap (fun ω => B i t ω - B i s ω) inferInstance) (↑ℱ s) P)
+  (X : NNReal → Ω → Fin n → ℝ) (hXa : MeasureTheory.StronglyAdapted ℱ X)
+  (hXc : ∀ᵐ (ω : Ω) ∂P, Continuous fun t => X t ω),
+  (∀ᵐ (ω : Ω) ∂P, ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0), Function.Injective (X r.toNNReal ω)) →
+    (∀ (i : Fin n),
+        ∀ᵐ (ω : Ω) ∂P,
+          ∀ (s t : ℝ),
+            IntervalIntegrable (fun r => LaguerreGeneral.Internal.laguerreItoDrift n d θ (X r.toNNReal ω) i)
+              MeasureTheory.volume s t) →
+      (∀ᵐ (ω : Ω) ∂P,
+          ∀ (t : NNReal) (i : Fin n),
+            X t ω i - X 0 ω i =
+              LaguerreGeneral.Internal.laguerreTraceNoise n B hB ℱ hBa hind X hXa hXc i t ω +
+                ∫ (r : ℝ) in Set.Ioc 0 ↑t, LaguerreGeneral.Internal.laguerreItoDrift n d θ (X r.toNNReal ω) i) →
+        ∀ᵐ (ω : Ω) ∂P,
+          ∀ (t : NNReal),
+            LaguerreGeneral.Internal.laguerreTrace n (X t ω) =
+              LaguerreGeneral.Internal.laguerreTrace n (X 0 ω) +
+                  LaguerreGeneral.Internal.laguerreTraceDimension n d θ * ↑t +
+                ∑ i, LaguerreGeneral.Internal.laguerreTraceNoise n B hB ℱ hBa hind X hXa hXc i t ω
+'LaguerreGeneral.Internal.laguerre_source_trace_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.Internal.laguerre_interaction_sum : ∀ (n : ℕ) (x : Fin n → ℝ),
+  Function.Injective x → ∑ i, ∑ j ∈ Finset.univ.erase i, 2 * x i / (x i - x j) = ↑n * (↑n - 1)
+'LaguerreGeneral.Internal.laguerre_interaction_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LaguerreGeneral.Internal.laguerreSourceTransitionKernel_exponential_integrable : ∀ {n : ℕ} {Ω : Type u_1}
+  [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+  (D : LaguerreGeneral.Internal.SourceBrownianBasis n Ω P) (d θ : ℝ) (hd : 0 ≤ d) (hθ : 1 / 2 ≤ θ) (T : NNReal)
+  (x : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n)),
+  ∃ ε,
+    0 < ε ∧
+      MeasureTheory.Integrable (fun y => Real.exp (ε * ∑ i, ↑y i))
+        ((LaguerreGeneral.Internal.laguerreSourceTransitionKernel D d θ hd hθ T) x)
+'LaguerreGeneral.Internal.laguerreSourceTransitionKernel_exponential_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.laguerre_polynomial_moment_integral : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure P] (n : ℕ) (d θ : ℝ)
+  (B : Fin n → NNReal → Ω → ℝ) (hB : ∀ (i : Fin n), ProbabilityTheory.IsBrownianReal (B i) P)
+  (ℱ : MeasureTheory.Filtration NNReal mΩ) (hBa : ∀ (i : Fin n), MeasureTheory.StronglyAdapted ℱ (B i))
+  (hind :
+    ∀ (i : Fin n) (s t : NNReal),
+      s ≤ t → ProbabilityTheory.Indep (MeasurableSpace.comap (fun ω => B i t ω - B i s ω) inferInstance) (↑ℱ s) P),
+  (∀ (i j : Fin n),
+      i ≠ j →
+        ∀ (s t : NNReal),
+          s ≤ t → ProbabilityTheory.IndepFun (fun ω => B i t ω - B i s ω) (fun ω => B j t ω - B j s ω) P) →
+    (∀ (i j : Fin n),
+        i ≠ j →
+          ∀ (s t : NNReal),
+            s ≤ t →
+              ProbabilityTheory.Indep
+                (MeasurableSpace.comap (fun ω => (B i t ω - B i s ω, B j t ω - B j s ω)) inferInstance) (↑ℱ s) P) →
+      ∀ (X : NNReal → Ω → Fin n → ℝ),
+        MeasureTheory.StronglyAdapted ℱ X →
+          (∀ᵐ (ω : Ω) ∂P, Continuous fun t => X t ω) →
+            (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal) (i : Fin n), 0 ≤ X t ω i) →
+              (∀ (i : Fin n),
+                  ∀ᵐ (ω : Ω) ∂P,
+                    ∀ (s t : ℝ),
+                      IntervalIntegrable (fun r => LaguerreGeneral.Internal.laguerreItoDrift n d θ (X r.toNNReal ω) i)
+                        MeasureTheory.volume s t) →
+                (∀ (i : Fin n) (S : NNReal),
+                    ∃ H,
+                      ↑↑↑H =ᵐ[MeasureTheory.volume.prod P]
+                          LaguerreGeneral.Internal.horizonIntegrand
+                            (fun t ω => LaguerreGeneral.Internal.laguerreItoDiffusion (X t ω i)) S ∧
+                        (fun ω =>
+                            X S ω i - X 0 ω i -
+                              ∫ (r : ℝ) in Set.Ioc 0 ↑S,
+                                LaguerreGeneral.Internal.laguerreItoDrift n d θ (X r.toNNReal ω) i) =ᵐ[P]
+                          ↑↑((LaguerreGeneral.Internal.itoTerminalIsometry ⋯ ℱ ⋯ ⋯) H)) →
+                  (∀ᵐ (ω : Ω) ∂P,
+                      ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0), Function.Injective (X r.toNNReal ω)) →
+                    ∀ (p : MvPolynomial (Fin n) ℝ) (hp : p.IsSymmetric),
+                      (∀ (i : Fin n) (T : NNReal),
+                          MeasureTheory.Integrable
+                            (fun z =>
+                              LaguerreGeneral.Internal.horizonIntegrand
+                                  (fun t ω =>
+                                    (MvPolynomial.eval (X t ω)) ((MvPolynomial.pderiv i) p) *
+                                      LaguerreGeneral.Internal.laguerreItoDiffusion (X t ω i))
+                                  T z ^
+                                2)
+                            (MeasureTheory.volume.prod P)) →
+                        (∀ (T : NNReal), MeasureTheory.Integrable (fun ω => (MvPolynomial.eval (X T ω)) p) P) →
+                          (∀ (T : NNReal),
+                              MeasureTheory.Integrable
+                                (fun z =>
+                                  (MvPolynomial.eval (X z.1.toNNReal z.2))
+                                    (LaguerreGeneral.Internal.laguerrePolynomialRepresentative n d θ p hp))
+                                ((MeasureTheory.volume.restrict (Set.Ioc 0 ↑T)).prod P)) →
+                            ContinuousOn (fun t => ∫ (ω : Ω), (MvPolynomial.eval (X t.toNNReal ω)) p ∂P) (Set.Ici 0) ∧
+                              ∀ T ∈ Set.Ici 0,
+                                ∫ (ω : Ω), (MvPolynomial.eval (X T.toNNReal ω)) p ∂P =
+                                  ∫ (ω : Ω), (MvPolynomial.eval (X 0 ω)) p ∂P +
+                                    ∫ (s : ℝ) in 0..T,
+                                      ∫ (ω : Ω),
+                                        (MvPolynomial.eval (X s.toNNReal ω))
+                                          (LaguerreGeneral.Internal.laguerrePolynomialRepresentative n d θ p hp) ∂P
+'LaguerreGeneral.Internal.laguerre_polynomial_moment_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.jacobi_polynomial_moment_integral : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {P : MeasureTheory.Measure Ω} [inst : MeasureTheory.IsProbabilityMeasure P] (n : ℕ) (a b θ : ℝ)
+  (B : Fin n → NNReal → Ω → ℝ) (hB : ∀ (i : Fin n), ProbabilityTheory.IsBrownianReal (B i) P)
+  (ℱ : MeasureTheory.Filtration NNReal mΩ) (hBa : ∀ (i : Fin n), MeasureTheory.StronglyAdapted ℱ (B i))
+  (hind :
+    ∀ (i : Fin n) (s t : NNReal),
+      s ≤ t → ProbabilityTheory.Indep (MeasurableSpace.comap (fun ω => B i t ω - B i s ω) inferInstance) (↑ℱ s) P),
+  (∀ (i j : Fin n),
+      i ≠ j →
+        ∀ (s t : NNReal),
+          s ≤ t → ProbabilityTheory.IndepFun (fun ω => B i t ω - B i s ω) (fun ω => B j t ω - B j s ω) P) →
+    (∀ (i j : Fin n),
+        i ≠ j →
+          ∀ (s t : NNReal),
+            s ≤ t →
+              ProbabilityTheory.Indep
+                (MeasurableSpace.comap (fun ω => (B i t ω - B i s ω, B j t ω - B j s ω)) inferInstance) (↑ℱ s) P) →
+      ∀ (X : NNReal → Ω → Fin n → ℝ),
+        MeasureTheory.StronglyAdapted ℱ X →
+          (∀ᵐ (ω : Ω) ∂P, Continuous fun t => X t ω) →
+            (∀ᵐ (ω : Ω) ∂P, ∀ (t : NNReal), X t ω ∈ Set.Icc 0 1) →
+              (∀ (i : Fin n),
+                  ∀ᵐ (ω : Ω) ∂P,
+                    ∀ (s t : ℝ),
+                      IntervalIntegrable (fun r => LaguerreGeneral.Internal.jacobiItoDrift n a b θ (X r.toNNReal ω) i)
+                        MeasureTheory.volume s t) →
+                (∀ (i : Fin n) (S : NNReal),
+                    ∃ H,
+                      ↑↑↑H =ᵐ[MeasureTheory.volume.prod P]
+                          LaguerreGeneral.Internal.horizonIntegrand
+                            (fun t ω => LaguerreGeneral.Internal.jacobiItoDiffusion (X t ω i)) S ∧
+                        (fun ω =>
+                            X S ω i - X 0 ω i -
+                              ∫ (r : ℝ) in Set.Ioc 0 ↑S,
+                                LaguerreGeneral.Internal.jacobiItoDrift n a b θ (X r.toNNReal ω) i) =ᵐ[P]
+                          ↑↑((LaguerreGeneral.Internal.itoTerminalIsometry ⋯ ℱ ⋯ ⋯) H)) →
+                  (∀ᵐ (ω : Ω) ∂P,
+                      ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0), Function.Injective (X r.toNNReal ω)) →
+                    ∀ (p : MvPolynomial (Fin n) ℝ) (hp : p.IsSymmetric),
+                      (Continuous fun t => ∫ (ω : Ω), (MvPolynomial.eval (X t.toNNReal ω)) p ∂P) ∧
+                        ∀ T ∈ Set.Ici 0,
+                          ∫ (ω : Ω), (MvPolynomial.eval (X T.toNNReal ω)) p ∂P =
+                            ∫ (ω : Ω), (MvPolynomial.eval (X 0 ω)) p ∂P +
+                              ∫ (s : ℝ) in 0..T,
+                                ∫ (ω : Ω),
+                                  (MvPolynomial.eval (X s.toNNReal ω))
+                                    (LaguerreGeneral.Internal.jacobiPolynomialRepresentative n a b θ p hp) ∂P
+'LaguerreGeneral.Internal.jacobi_polynomial_moment_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LaguerreGeneral.Internal.laguerreSourceTransitionKernel_moment : ∀ {n : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+  (D : LaguerreGeneral.Internal.SourceBrownianBasis n Ω P) (d θ : ℝ) (hd : 0 ≤ d) (hθ : 1 / 2 ≤ θ) (T : NNReal)
+  (x : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n)) (k : ℕ)
+  (p : ↥(LaguerreGeneral.Internal.symmetricDegreeSubmodule n k)),
+  ∫ (y : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n)),
+      (MvPolynomial.eval ↑y) ↑p ∂(LaguerreGeneral.Internal.laguerreSourceTransitionKernel D d θ hd hθ T) x =
+    (MvPolynomial.eval ↑x)
+      ↑(LaguerreGeneral.Internal.degreeLinearFlow n k (LaguerreGeneral.Internal.laguerreDegreeLinearMap n k d θ) p ↑T)
+'LaguerreGeneral.Internal.laguerreSourceTransitionKernel_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.jacobiSourceTransitionKernel_moment : ∀ {n : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {P : MeasureTheory.Measure Ω} [inst_1 : MeasureTheory.IsProbabilityMeasure P]
+  (D : LaguerreGeneral.Internal.JacobiSourceBrownianBasis n Ω P) (a b θ : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hθ : 1 / 2 ≤ θ)
+  (T : NNReal) (x : ↑(LaguerreGeneral.Internal.orderedUnitCube n)) (k : ℕ)
+  (p : ↥(LaguerreGeneral.Internal.symmetricDegreeSubmodule n k)),
+  ∫ (y : ↑(LaguerreGeneral.Internal.orderedUnitCube n)),
+      (MvPolynomial.eval ↑y) ↑p ∂(LaguerreGeneral.Internal.jacobiSourceTransitionKernel D a b θ ha hb hθ T) x =
+    (MvPolynomial.eval ↑x)
+      ↑(LaguerreGeneral.Internal.degreeLinearFlow n k (LaguerreGeneral.Internal.jacobiDegreeLinearMap n k a b θ) p ↑T)
+'LaguerreGeneral.Internal.jacobiSourceTransitionKernel_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LaguerreGeneral.Internal.linearExponentialFlow_unique_of_integral_eq_Ici : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E] (A : E →L[ℝ] E) (v : E)
+  (g : ℝ → E),
+  ContinuousOn g (Set.Ici 0) →
+    (∀ t ∈ Set.Ici 0, g t = v + ∫ (s : ℝ) in 0..t, A (g s)) →
+      Set.EqOn g (LaguerreGeneral.Internal.linearExponentialFlow A v) (Set.Ici 0)
+'LaguerreGeneral.Internal.linearExponentialFlow_unique_of_integral_eq_Ici' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.degreeLinearFlow_map_intertwining : ∀ (n m k : ℕ)
+  (A : Module.End ℝ ↥(LaguerreGeneral.Internal.symmetricDegreeSubmodule n k))
+  (B : Module.End ℝ ↥(LaguerreGeneral.Internal.symmetricDegreeSubmodule m k))
+  (L :
+    ↥(LaguerreGeneral.Internal.symmetricDegreeSubmodule n k) →ₗ[ℝ]
+      ↥(LaguerreGeneral.Internal.symmetricDegreeSubmodule m k)),
+  B ∘ₗ L = L ∘ₗ A →
+    ∀ (p : ↥(LaguerreGeneral.Internal.symmetricDegreeSubmodule n k)) (t : ℝ),
+      L (LaguerreGeneral.Internal.degreeLinearFlow n k A p t) = LaguerreGeneral.Internal.degreeLinearFlow m k B (L p) t
+'LaguerreGeneral.Internal.degreeLinearFlow_map_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+LaguerreGeneral.Internal.orderedCube_measure_eq_of_symmetric_moments : ∀ (n : ℕ)
+  (μ ν : MeasureTheory.Measure ↑(LaguerreGeneral.Internal.orderedUnitCube n)) [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν],
+  (∀ (p : MvPolynomial (Fin n) ℝ),
+      p.IsSymmetric →
+        ∫ (x : ↑(LaguerreGeneral.Internal.orderedUnitCube n)), (MvPolynomial.eval ↑x) p ∂μ =
+          ∫ (x : ↑(LaguerreGeneral.Internal.orderedUnitCube n)), (MvPolynomial.eval ↑x) p ∂ν) →
+    μ = ν
+'LaguerreGeneral.Internal.orderedCube_measure_eq_of_symmetric_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LaguerreGeneral.Internal.orderedNonnegativeChamber_measure_eq_of_symmetric_moments_exp : ∀ (n : ℕ)
+  (μ ν : MeasureTheory.Measure ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n))
+  [MeasureTheory.IsFiniteMeasure μ] [MeasureTheory.IsFiniteMeasure ν] (ε δ : ℝ),
+  0 < ε →
+    0 < δ →
+      MeasureTheory.Integrable (fun x => Real.exp (ε * ∑ i, ↑x i)) μ →
+        MeasureTheory.Integrable (fun x => Real.exp (δ * ∑ i, ↑x i)) ν →
+          (∀ (p : MvPolynomial (Fin n) ℝ),
+              p.IsSymmetric →
+                ∫ (x : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n)), (MvPolynomial.eval ↑x) p ∂μ =
+                  ∫ (x : ↑(LaguerreGeneral.Internal.orderedNonnegativeChamber n)), (MvPolynomial.eval ↑x) p ∂ν) →
+            μ = ν
+'LaguerreGeneral.Internal.orderedNonnegativeChamber_measure_eq_of_symmetric_moments_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

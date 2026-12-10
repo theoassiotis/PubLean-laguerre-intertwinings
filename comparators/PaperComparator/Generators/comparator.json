@@ -1,0 +1,13 @@
+{
+  "challenge_module": "PaperComparator.Generators.Challenge",
+  "solution_module": "PaperComparator.Generators.Solution",
+  "theorem_names": [
+    "PaperComparator.laguerre_intertwining_symmetricPolynomial",
+    "PaperComparator.jacobi_intertwining_symmetricPolynomial"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
